@@ -1,5 +1,4 @@
 from flask import * 
-import get_db
 
 app=Flask('server')
 app.secret_key="secret"
