@@ -1,0 +1,58 @@
+ќткрывать IDLE 3.9.0
+python -m venv .venv
+.venv\Scripts\activate
+deactivate
+pip freeze вывод всех библиотек
+pip freeeze > requirements.txt сохранение библиотек в файл.txt
+pip install -r requirements.txt скачать все зависимости из любого .txt
+@app.route("/analyse", methods=["GET","POST"])
+def home_page():
+            if request.method == "POST":
+                      name=request.form.get("name")
+                      weight=request.form.get("weight")
+                      height=request.form.get("height")
+                      salary=request.form.get("salary")
+                      session["name"] = name
+                      session["weight"] = weight
+                      session["height"] = height
+                      session["salary"] = salary
+            return render_template("characterization.html")
+from flask import * 
+import get_db
+
+app=Flask('server')
+app.secret_key="secret"
+@app.route("/", methods = ["GET", "POST"])
+def main_page():
+    if(request.method == "POST"):
+        login = request.form.get("login")
+        password = request.form.get("password")
+        if(get_db.check_user1(login,password) != []):
+            session["username"] = login
+            session["password"] = password
+            session["isLogin"] = True
+            return redirect()
+        else:
+            return render_template("login.html")
+    else:
+        return render_template("login.html")
+
+@app.route("/main", methods = ["GET"])
+def static_page():
+           if(session.get("isLogin") == False):
+                      return "¬ы не авторизованы"
+           name=session.get("name")
+           weight=session.get("weight")
+           height=session.get("height")
+           salary=session.get("salary")
+           if request.method == "POST":
+                      session.clear()
+                      return render_template("characterization.html")
+           else:
+                      return render_template("show.html", name=name, weight=weight, height=height,salary=salary)
+@app.route("/logout", methods=["GET"])
+def logout_page():
+           session.clear()
+           return render_template("characterization.html") 
+app.run(debug=True,port=5000,host="0.0.0.0")
+

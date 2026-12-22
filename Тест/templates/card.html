@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #222222;
+        }
+
+        .shapka {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            height: 70px;
+            padding: 0 24px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .shapka h1 {
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .back-link {
+            color: #1d4ed8;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .main {
+            display: flex;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+            align-items: flex-start;
+        }
+
+        .cart-list {
+            width: 68%;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 10px;
+        }
+
+        .cart-list h2,
+        .cart-summary h2 {
+            margin: 0 0 16px;
+            font-size: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            background-color: #f0f0f0;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-info h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+        }
+
+        .item-info p {
+            margin: 3px 0;
+            font-size: 14px;
+            color: #555555;
+        }
+
+        .item-price {
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+        .btn-remove {
+            padding: 6px 12px;
+            background-color: #ffffff;
+            color: #dc2626;
+            border: 1px solid #dc2626;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .cart-summary {
+            width: 32%;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 10px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #444444;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin: 14px 0 20px;
+            padding-top: 12px;
+            border-top: 1px solid #e5e5e5;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .btn-order {
+            width: 100%;
+            padding: 11px;
+            background-color: #1d4ed8;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .cancel-form {
+            margin-top: 10px;
+        }
+
+        .btn-cancel {
+            width: 100%;
+            padding: 10px;
+            background-color: #dc2626;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="shapka">
+            <h1>Корзина</h1>
+            <a href="/market" class="back-link">← Назад в каталог</a>
+        </div>
+    </header>
+
+    <div class="main">
+        <div class="cart-list">
+            <h2>Выбранные товары</h2>
+            
+{% for name, price, count, picture in products %}
+            <div class="cart-item">
+                <img src={{picture}} alt="Фото товара">
+                <div class="item-info">
+                    <h3>Название товара: {{name}}</h3>
+                    <p>Кол-во: {{quantitys}} шт</p>
+                    <p class="item-price">Цена: {{price}} тг</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <h2>Итого</h2>
+
+            <div class="summary-row">
+                <span>Товаров:</span>
+                <span>{{quantitys}} шт</span>
+            </div>
+
+            <div class="summary-total">
+                <span>Сумма:</span>
+                <span>{{price*quantitys}} тг</span>
+            </div>
+{% endfor %}
+            <form action="/checkout" method="post">
+                <button type="submit" class="btn-order">Оформить заказ</button>
+            </form>
+
+            <form action="/cancel_cart" method="post" class="cancel-form">
+                <button type="submit" class="btn-cancel">Отменить заказ</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
